@@ -4,7 +4,7 @@ Tags: user roles, capabilities, user tags, user management, multisite
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.7.0
+Stable tag: 0.7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -120,6 +120,9 @@ Every test runs against a real WordPress install and a real database, because th
 
 == Upgrade Notice ==
 
+= 0.7.1 =
+The "More plugins" tab loads its styles the standard WordPress way.
+
 = 0.7.0 =
 A "More plugins" tab on the audit screen, and a fuller account of what Freemius receives.
 
@@ -172,6 +175,10 @@ The tag screens moved to the bundled library and now live under Users → Tags r
 First release.
 
 == Changelog ==
+
+= 0.7.1 =
+
+The "More plugins" tab's styles are now queued through WordPress (`wp_add_inline_style`) instead of being printed as a `<style>` tag in the page, as the wordpress.org review asks. Nothing changes on screen.
 
 = 0.7.0 =
 
