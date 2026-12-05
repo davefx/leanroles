@@ -4,7 +4,7 @@ Tags: user roles, capabilities, user tags, user management, multisite
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.7.1
+Stable tag: 0.7.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -66,7 +66,7 @@ Before deleting a role it tells you how many capabilities that role grants and h
 LeanRoles works without any external service. Two are used, and only when somebody asks for them:
 
 * **Freemius**, for licensing and the paid plans. It is contacted only if you opt in on activation, activate a licence, or answer the deactivation survey and later delete the plugin. What it receives in each case is set out under *Licensing* above. [Terms](https://freemius.com/terms/), [privacy policy](https://freemius.com/privacy/).
-* **The "More plugins" tab of the audit screen** lists the author's other plugins. When an administrator opens that tab, the plugin downloads the list from `https://davefx.com/plugins.json`, at most once a week (every twelve hours while it cannot be reached, showing a copy bundled with the plugin meanwhile). Nothing about the site's users or its roles is sent, and the request does not name the site: it identifies itself only as the library that makes it. As with any web request, davefx.com's server receives the IP address of the server making it. Nothing is downloaded until the tab is opened. [Privacy policy](https://davefx.com/en/privacy-policy/).
+* **Plugin icons (WordPress.org)**. The "More plugins" tab of the audit screen lists the author's other plugins from a list included in this plugin; nothing is downloaded. When an administrator opens that tab, the browser shows those plugins' icons from WordPress.org (`ps.w.org`), as WordPress's own plugin installer does. [WordPress.org privacy policy](https://wordpress.org/about/privacy/).
 
 == Installation ==
 
@@ -82,7 +82,7 @@ LeanRoles works without any external service. Two are used, and only when somebo
 
 = Is the auditor safe to run on a production site? =
 
-Yes, and that is the point of it. It reads. The only things it writes are a twelve-hour cache of `count_users()`, on activation a restore point of your role option, and, if you open the "More plugins" tab, a week's cache of that list.
+Yes, and that is the point of it. It reads. The only things it writes are a twelve-hour cache of `count_users()`, on activation a restore point of your role option.
 
 = What happens to my tags if I deactivate the plugin? =
 
@@ -119,6 +119,9 @@ The distributed plugin has no dependencies and no build step: what is in `src/` 
 Every test runs against a real WordPress install and a real database, because the risky parts of this plugin are all seams it does not own — the short-circuit contract of the metadata filters, what `WP_User::set_role()` does on its way past, how `WP_User_Query` builds a role clause. See `tests/README.md`.
 
 == Upgrade Notice ==
+
+= 0.7.2 =
+The "More plugins" tab no longer downloads anything: its list ships with the plugin.
 
 = 0.7.1 =
 The "More plugins" tab loads its styles the standard WordPress way.
@@ -175,6 +178,10 @@ The tag screens moved to the bundled library and now live under Users → Tags r
 First release.
 
 == Changelog ==
+
+= 0.7.2 =
+
+The "More plugins" tab no longer fetches its list from davefx.com. It shows the list bundled with the plugin, so the plugin makes no request of its own to any server, and the week's cache that older versions kept is deleted. wordpress.org does not allow a plugin to call home without the user's consent, and this did. The only thing that still leaves the browser is the plugins' icons, which it loads from WordPress.org as the plugin installer does. *External services* says so.
 
 = 0.7.1 =
 
